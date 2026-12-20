@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A Little Universe Called Priyadharshini — A romantic, heartfelt birthday surprise filled with love, wishes, and cherished memories." />
+  <meta name="theme-color" content="#160D2B" />
+  <title>{{ site.title }}</title>
+
+  <!-- Google Fonts: Romantic Handwritten Script, Editorial Serif & Clean Modern Sans (English only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body class="locked-intro">
+  <!-- Scroll Stardust Progress Bar -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="scrollProgress"></div>
+  </div>
+
+  <!-- Ambient Global Layers: Twinkling Stars, Floating Hearts, Falling Petals -->
+  <canvas id="universeCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="petalLayer" class="petal-layer" aria-hidden="true"></div>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Celebration Overlay Canvas (Confetti, Sparkles, Rising Hearts) -->
+  <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Audio Elements (Start strictly after user interaction) -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="{{ url_for('static', filename='audio/romantic-melody.wav') }}" type="audio/wav" />
+  </audio>
+  <audio id="envelopeSfx" preload="metadata">
+    <source src="{{ url_for('static', filename='audio/envelope-open.wav') }}" type="audio/wav" />
+  </audio>
+  <audio id="celebrationSfx" preload="metadata">
+    <source src="{{ url_for('static', filename='audio/celebration-chime.wav') }}" type="audio/wav" />
+  </audio>
+
+  <!-- Floating Music Control Pill -->
+  <header class="floating-topbar">
+    <a href="#intro" class="brand-chip" aria-label="Back to top">
+      <span class="brand-star" aria-hidden="true">✦</span>
+      <span class="brand-text">For Priyadharshini</span>
+    </a>
+
+    <button id="musicToggle" class="music-btn" type="button" aria-pressed="false" aria-label="Toggle background music">
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+      <span class="music-label" id="musicLabel">Music Off</span>
+    </button>
+  </header>
+
+  <!-- Minimal Star-Dot Chapter Navigation (Desktop) -->
+  <nav class="chapter-nav" aria-label="Story chapters">
+    <a href="#intro" class="chapter-dot active" data-section="intro" aria-label="Introduction">
+      <span class="dot-label">Welcome</span>
+    </a>
+    <a href="#celebration" class="chapter-dot" data-section="celebration" aria-label="Birthday Celebration">
+      <span class="dot-label">Make a Wish</span>
+    </a>
+    <a href="#letter" class="chapter-dot" data-section="letter" aria-label="My Heartfelt Letter">
+      <span class="dot-label">My Letter</span>
+    </a>
+    <a href="#forever" class="chapter-dot" data-section="forever" aria-label="Forever in My Heart">
+      <span class="dot-label">Forever</span>
+    </a>
+    <a href="#reasons" class="chapter-dot" data-section="reasons" aria-label="Things I Love About You">
+      <span class="dot-label">Why I Love You</span>
+    </a>
+    <a href="#apology" class="chapter-dot" data-section="apology" aria-label="A Special Apology">
+      <span class="dot-label">From My Soul</span>
+    </a>
+    <a href="#finale" class="chapter-dot" data-section="finale" aria-label="Final Birthday Surprise">
+      <span class="dot-label">The Finale</span>
+    </a>
+  </nav>
+
+  <main id="storyMain">
+    <!-- ================================================================
+         SECTION 1: CINEMATIC INTRODUCTION
+    ================================================================= -->
+    <section id="intro" class="section hero-section">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow intro-seq seq-1">
+          <span class="eyebrow-line"></span>
+          <span>A Little Universe Created Just For You</span>
+          <span class="eyebrow-line"></span>
+        </p>
+
+        <p class="hero-lead intro-seq seq-2">Someone Special Was Born Today...</p>
+
+        <h1 class="hero-title intro-seq seq-3">
+          <span class="title-script">Happy Birthday,</span>
+          <span class="title-name">Priyadharshini <span class="heart-beat" aria-hidden="true">❤️</span></span>
+        </h1>
+
+        <p class="hero-subtitle intro-seq seq-4">
+          Today isn't just your birthday. It's a celebration of the beautiful soul who makes my world special.
+        </p>
+
+        <div class="hero-cta-wrap intro-seq seq-5">
+          <button id="enterBtn" class="btn-glow-primary" type="button">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">ENTER MY SURPRISE</span>
+            <span class="btn-arrow" aria-hidden="true">✦</span>
+          </button>
+          <p class="hero-hint">Turn your sound on for the full experience</p>
+        </div>
+      </div>
+
+      <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+        <span>Scroll to unfold</span>
+        <div class="scroll-mouse"><i></i></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: BIRTHDAY CELEBRATION (INTERACTIVE CAKE & CANDLES)
+    ================================================================= -->
+    <section id="celebration" class="section celebration-section">
+      <div class="section-glow glow-pink" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Chapter I · A Birthday Wish</span>
+          <h2 class="section-title script-accent">Make a Wish, My Princess! <span aria-hidden="true">🎂</span></h2>
+          <p class="section-subtitle">
+            Close your eyes, think of your sweetest dream, and blow out every candle.
+            Tap a candle flame directly, or press the button below to begin the celebration.
+          </p>
+        </div>
+
+        <div class="cake-stage reveal">
+          <div class="cake-ambient-halo" id="cakeHalo" aria-hidden="true"></div>
+
+          <!-- Floating Wish Sparkle Message (revealed on celebration) -->
+          <div class="wish-banner" id="wishBanner" aria-live="polite">
+            <span class="wish-banner-badge">✦ Wish Sent to the Stars ✦</span>
+            <h3 class="wish-banner-title">Happy Birthday, Priyadharshini! ❤️</h3>
+            <p class="wish-banner-copy">
+              May every dream you carry gently bloom into reality this year—and may you always feel deeply loved.
+            </p>
+          </div>
+
+          <!-- Interactive Layered Luxury SVG Birthday Cake -->
+          <div class="cake-wrapper" id="cakeWrapper">
+            <div class="candles-row" id="candlesRow" role="group" aria-label="Birthday candles">
+              <!-- 5 Interactive Candles seated squarely on the top tier -->
+              <button class="candle" type="button" data-candle="0" aria-label="Blow out candle 1">
+                <span class="flame"><i class="flame-core"></i></span>
+                <span class="smoke"><i></i><i></i><i></i></span>
+                <span class="wick"></span>
+                <span class="wax wax-short"></span>
+              </button>
+              <button class="candle" type="button" data-candle="1" aria-label="Blow out candle 2">
+                <span class="flame"><i class="flame-core"></i></span>
+                <span class="smoke"><i></i><i></i><i></i></span>
+                <span class="wick"></span>
+                <span class="wax wax-mid"></span>
+              </button>
+              <button class="candle" type="button" data-candle="2" aria-label="Blow out candle 3">
+                <span class="flame"><i class="flame-core"></i></span>
+                <span class="smoke"><i></i><i></i><i></i></span>
+                <span class="wick"></span>
+                <span class="wax wax-tall"></span>
+              </button>
+              <button class="candle" type="button" data-candle="3" aria-label="Blow out candle 4">
+                <span class="flame"><i class="flame-core"></i></span>
+                <span class="smoke"><i></i><i></i><i></i></span>
+                <span class="wick"></span>
+                <span class="wax wax-mid"></span>
+              </button>
+              <button class="candle" type="button" data-candle="4" aria-label="Blow out candle 5">
+                <span class="flame"><i class="flame-core"></i></span>
+                <span class="smoke"><i></i><i></i><i></i></span>
+                <span class="wick"></span>
+                <span class="wax wax-short"></span>
+              </button>
+            </div>
+
+            <svg class="luxury-cake-svg" viewBox="0 0 420 265" role="img" aria-label="Decorated three-tier romantic birthday cake">
+              <defs>
+                <linearGradient id="cakeTierTop" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFE4EF" />
+                  <stop offset="55%" stop-color="#F7A8C9" />
+                  <stop offset="100%" stop-color="#D96B98" />
+                </linearGradient>
+                <linearGradient id="cakeTierMid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E7D6FF" />
+                  <stop offset="55%" stop-color="#C097F7" />
+                  <stop offset="100%" stop-color="#8A5DC7" />
+                </linearGradient>
+                <linearGradient id="cakeTierBot" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FF9CC2" />
+                  <stop offset="48%" stop-color="#E34C8A" />
+                  <stop offset="100%" stop-color="#8E2B5C" />
+                </linearGradient>
+                <linearGradient id="creamDrip" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFF7FA" />
+                  <stop offset="100%" stop-color="#F5D7E4" />
+                </linearGradient>
+                <linearGradient id="roseGoldPlate" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#B97D6A" />
+                  <stop offset="30%" stop-color="#F5D5C4" />
+                  <stop offset="55%" stop-color="#DDAA91" />
+                  <stop offset="80%" stop-color="#F7DFD0" />
+                  <stop offset="100%" stop-color="#A66E5E" />
+                </linearGradient>
+                <filter id="softCakeShadow" x="-15%" y="-15%" width="130%" height="140%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0B0518" flood-opacity="0.65" />
+                </filter>
+              </defs>
+
+              <!-- Pedestal Stand -->
+              <g filter="url(#softCakeShadow)">
+                <ellipse cx="210" cy="242" rx="108" ry="12" fill="url(#roseGoldPlate)" opacity="0.88" />
+                <path d="M188 214 L232 214 L248 242 L172 242 Z" fill="url(#roseGoldPlate)" />
+                <ellipse cx="210" cy="210" rx="178" ry="18" fill="url(#roseGoldPlate)" />
+                <ellipse cx="210" cy="206" rx="166" ry="13" fill="#FFF7FA" opacity="0.32" />
+              </g>
+
+              <!-- Bottom Tier -->
+              <rect x="64" y="138" width="292" height="68" rx="18" fill="url(#cakeTierBot)" />
+              <path d="M64 152 Q76 172 90 154 Q104 176 120 154 Q136 184 152 156 Q168 174 186 156 Q204 188 220 156 Q238 178 256 155 Q274 182 292 155 Q310 175 328 154 Q344 172 356 152 L356 144 Q356 134 344 134 L76 134 Q64 134 64 144 Z" fill="url(#creamDrip)" />
+              <!-- Rose gold pearls along bottom border -->
+              <g fill="#F6D8C8" opacity="0.9">
+                <circle cx="78" cy="201" r="4.5" /><circle cx="96" cy="203" r="4.5" /><circle cx="114" cy="204" r="4.5" />
+                <circle cx="132" cy="205" r="4.5" /><circle cx="150" cy="206" r="4.5" /><circle cx="168" cy="206" r="4.5" />
+                <circle cx="186" cy="206" r="4.5" /><circle cx="204" cy="206" r="4.5" /><circle cx="222" cy="206" r="4.5" />
+                <circle cx="240" cy="206" r="4.5" /><circle cx="258" cy="206" r="4.5" /><circle cx="276" cy="205" r="4.5" />
+                <circle cx="294" cy="204" r="4.5" /><circle cx="312" cy="203" r="4.5" /><circle cx="330" cy="202" r="4.5" />
+                <circle cx="346" cy="200" r="4.5" />
+              </g>
+
+              <!-- Middle Tier -->
+              <rect x="102" y="80" width="216" height="58" rx="16" fill="url(#cakeTierMid)" />
+              <path d="M102 92 Q114 110 128 93 Q144 116 160 94 Q176 112 194 94 Q210 122 228 94 Q246 114 264 94 Q280 116 296 93 Q308 108 318 92 L318 85 Q318 76 306 76 L114 76 Q102 76 102 85 Z" fill="url(#creamDrip)" />
+              <!-- Delicate star sprinkles -->
+              <g fill="#FFF7FA" opacity="0.88">
+                <circle cx="136" cy="121" r="2.6" /><circle cx="172" cy="118" r="2.2" /><circle cx="210" cy="124" r="3" />
+                <circle cx="248" cy="119" r="2.4" /><circle cx="282" cy="121" r="2.6" />
+              </g>
+
+              <!-- Top Tier -->
+              <rect x="136" y="28" width="148" height="52" rx="15" fill="url(#cakeTierTop)" />
+              <ellipse cx="210" cy="30" rx="74" ry="12" fill="#FFF7FA" />
+              <path d="M136 39 Q148 56 162 42 Q176 62 192 43 Q208 66 226 43 Q242 60 258 42 Q272 56 284 39 L284 31 Q284 26 274 26 L146 26 Q136 26 136 31 Z" fill="url(#creamDrip)" />
+              <!-- Tiny gold hearts on top tier -->
+              <path d="M174 63 c0-3 4-4 5-1 c1-3 5-2 5 1 c0 3-5 6-5 6 s-5-3-5-6z" fill="#DDAA91" />
+              <path d="M205 66 c0-3 4-4 5-1 c1-3 5-2 5 1 c0 3-5 6-5 6 s-5-3-5-6z" fill="#FF5C9A" />
+              <path d="M236 63 c0-3 4-4 5-1 c1-3 5-2 5 1 c0 3-5 6-5 6 s-5-3-5-6z" fill="#DDAA91" />
+
+              <!-- Subtle Rim Highlights -->
+              <line x1="142" y1="78" x2="278" y2="78" stroke="#FFF7FA" stroke-width="1.5" opacity="0.35" />
+              <line x1="108" y1="136" x2="312" y2="136" stroke="#FFF7FA" stroke-width="1.5" opacity="0.35" />
+            </svg>
+          </div>
+
+          <p class="candle-status" id="candleStatus">5 of 5 candles glowing softly</p>
+
+          <div class="celebration-actions">
+            <button id="celebrateBtn" class="btn-glow-primary" type="button">
+              <span class="btn-shimmer" aria-hidden="true"></span>
+              <span class="btn-text" id="celebrateBtnText">Blow Out Candles &amp; Celebrate</span>
+              <span aria-hidden="true">✨</span>
+            </button>
+            <button id="relightBtn" class="btn-ghost-rose" type="button" hidden>
+              Relight the Candles
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: MY HEARTFELT LETTER (INTERACTIVE ENVELOPE)
+    ================================================================= -->
+    <section id="letter" class="section letter-section">
+      <div class="section-glow glow-lavender" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Chapter II · Unsealed Just For You</span>
+          <h2 class="section-title script-accent">My Heartfelt Letter</h2>
+          <p class="section-subtitle">
+            Every word below comes straight from a place I rarely put into words.
+            Tap the seal or the button to open my heart.
+          </p>
+        </div>
+
+        <div class="envelope-experience reveal">
+          <div class="envelope-wrapper" id="envelopeWrapper">
+            <!-- Closed Envelope Stage -->
+            <div class="envelope" id="envelope" role="region" aria-label="Interactive birthday love letter envelope">
+              <div class="envelope-back"></div>
+              <div class="envelope-paper-peek">
+                <span>For My Favourite Person</span>
+              </div>
+              <div class="envelope-front"></div>
+              <div class="envelope-flap" id="envelopeFlap"></div>
+
+              <button id="waxSealBtn" class="wax-seal" type="button" aria-label="Break wax seal and open letter">
+                <span class="seal-ring"></span>
+                <span class="seal-monogram">P</span>
+                <span class="seal-heart" aria-hidden="true">❤</span>
+              </button>
+            </div>
+
+            <div class="envelope-cta">
+              <button id="openLetterBtn" class="btn-glow-primary" type="button" aria-expanded="false" aria-controls="letterReveal">
+                <span class="btn-shimmer" aria-hidden="true"></span>
+                <span class="btn-text" id="openLetterBtnText">Open My Heart ❤️</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Revealed Full Letter Card -->
+          <article id="letterReveal" class="letter-paper" aria-hidden="true">
+            <div class="letter-ornament top" aria-hidden="true">✦ ─── ♡ ─── ✦</div>
+            <p class="letter-date">On Your Special Day</p>
+            <h3 class="letter-salutation">Happy Birthday, My Love! <span aria-hidden="true">❤️</span></h3>
+
+            <div class="letter-body">
+              <p>
+                First of all, I want you to know that <strong>you are one of the most important people in my life</strong>.
+                I love you more than you can ever imagine. I can't even picture my life without you. You're not just a
+                part of my life—you're someone who makes my life special in so many unforgettable ways.
+              </p>
+
+              <p>
+                You know what I love the most about us? Even our silly fights and arguments. I genuinely love fighting
+                with you, teasing you, and annoying you. Even when we have misunderstandings, my love for you never changes.
+              </p>
+
+              <p>
+                There were times when we misunderstood each other. Sometimes, I couldn't express what was really in my
+                heart, and my words or actions may have hurt you. For every single moment I made you feel sad, I am truly
+                sorry. I never wanted to hurt you. I hope you can understand my heart, just as I always try to understand yours.
+              </p>
+
+              <p>
+                There were times when you believed someone else's words and stopped talking to me. Even when some things
+                hurt me, I never wanted anger or ego to come between us. I simply wished we could understand each other
+                better. That's how much you mean to me.
+              </p>
+
+              <p>
+                And even if someday life takes us on different paths, I'll still cherish every memory we made. I'll
+                remember you, miss you, and carry the love I have for you in my heart. Even if you're not beside me,
+                the memories of you will always stay with me.
+              </p>
+
+              <p>
+                All I want is to see you happy, smiling, and achieving everything you dream of.
+              </p>
+
+              <p>
+                No matter what happens, you'll always be someone I love deeply and someone I'll never forget.
+              </p>
+
+              <p class="letter-closing-line">
+                Happy Birthday once again, my favourite person! <span aria-hidden="true">❤️</span>
+              </p>
+            </div>
+
+            <div class="letter-footer">
+              <div class="letter-signature">
+                <span>Always wishing the best for you,</span>
+                <strong>Forever in my thoughts</strong>
+              </div>
+              <button id="closeLetterBtn" class="btn-ghost-rose btn-sm" type="button">
+                Fold Letter Gently
+              </button>
+            </div>
+            <div class="letter-ornament bottom" aria-hidden="true">✦ ─── ♡ ─── ✦</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: FOREVER IN MY HEART (ENGLISH-ONLY SECOND LOVE MESSAGE)
+    ================================================================= -->
+    <section id="forever" class="section forever-section">
+      <div class="section-glow glow-rosegold" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Chapter III · A Deeper Promise</span>
+          <h2 class="section-title script-accent">Forever in My Heart <span aria-hidden="true">❤️</span></h2>
+          <p class="section-subtitle">
+            Another quiet page of devotion, written so you never doubt how deeply you are cherished.
+          </p>
+        </div>
+
+        <article class="sanctuary-card reveal">
+          <span class="corner-flourish tl" aria-hidden="true"></span>
+          <span class="corner-flourish tr" aria-hidden="true"></span>
+          <span class="corner-flourish bl" aria-hidden="true"></span>
+          <span class="corner-flourish br" aria-hidden="true"></span>
+
+          <div class="sanctuary-header">
+            <span class="sanctuary-kicker">To My Dearest Priyadharshini</span>
+            <h3 class="sanctuary-heading">Warmest Birthday Wishes to the One Who Holds My Heart</h3>
+          </div>
+
+          <div class="sanctuary-prose">
+            <p>
+              Happy Birthday to my dearest Priyadharshini! <span aria-hidden="true">❤️</span>
+            </p>
+            <p>
+              You are not just an ordinary person in my life. You are someone deeply close to my heart—a beautiful
+              soul and one of the biggest reasons behind my happiness.
+            </p>
+            <p class="sanctuary-pullquote">
+              "There is only one thing I truly want you to know... words can never fully capture how much I adore you."
+            </p>
+            <p>
+              Our little fights, playful teasing, sudden moods, and shared laughter—every single one of them has
+              become my favourite memory.
+            </p>
+            <p>
+              There may have been moments when we misunderstood each other. If my words ever caused your heart even
+              the slightest pain, please forgive me. Hurting you was never, ever my intention.
+            </p>
+            <p>
+              Perhaps there were times when I couldn't explain what I truly felt. Yet through it all, the love in
+              my heart for you has never faded—not even a little.
+            </p>
+            <p>
+              I want a smile to always live on your face. I want every single one of your dreams to come true, and
+              for you to reach every height you have ever wished for.
+            </p>
+            <p>
+              No matter how many disagreements come our way, the beautiful memories we've shared will always remain
+              my most precious treasure.
+            </p>
+            <p>
+              May your entire life overflow with happiness, warmth, love, and endless success.
+            </p>
+            <p class="sanctuary-ending">
+              Happy Birthday once more to the one my heart loves most! <span aria-hidden="true">❤️</span>
+            </p>
+          </div>
+
+          <div class="sanctuary-interactive">
+            <button id="sendHeartBtn" class="btn-heart-pulse" type="button">
+              <span aria-hidden="true">❤</span>
+              <span>Send a Little Love</span>
+            </button>
+            <span class="heart-counter" id="heartCounter" aria-live="polite">0 little hearts glowing for you</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: THINGS I LOVE ABOUT YOU
+    ================================================================= -->
+    <section id="reasons" class="section reasons-section">
+      <div class="section-glow glow-pink-soft" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="chapter-tag">Chapter IV · Seven Quiet Truths</span>
+          <h2 class="section-title script-accent">Things I Love About You</h2>
+          <p class="section-subtitle">
+            Tap or hover each card to uncover a small note behind every reason you mean so much to me.
+          </p>
+        </div>
+
+        <div class="reasons-grid">
+          {% for card in site.love_cards %}
+          <article class="love-card reveal {{ 'love-card-featured' if card.id == 'you' else '' }}" tabindex="0" role="button" aria-expanded="false">
+            <div class="love-card-glow" aria-hidden="true"></div>
+            <div class="love-card-inner">
+              <div class="love-icon" aria-hidden="true">
+                {% if card.icon == 'smile' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M8.5 14.5c1 1.6 2.2 2.4 3.5 2.4s2.5-.8 3.5-2.4"></path>
+                  <circle cx="9" cy="9.5" r="0.8" fill="currentColor"></circle>
+                  <circle cx="15" cy="9.5" r="0.8" fill="currentColor"></circle>
+                </svg>
+                {% elif card.icon == 'spark' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.5l-1.9-5.4L5 10.2l5.1-1.9L12 3z"></path>
+                  <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"></path>
+                </svg>
+                {% elif card.icon == 'chat' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  <path d="M10.5 11.2c0-1 .9-1.6 1.5-.8.6-.8 1.5-.2 1.5.8 0 1.2-1.5 2.2-1.5 2.2s-1.5-1-1.5-2.2z"></path>
+                </svg>
+                {% elif card.icon == 'petal' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21c4.5-3.5 7-7.8 7-11.5A7 7 0 0 0 12 3a7 7 0 0 0-7 6.5C5 13.2 7.5 17.5 12 21z"></path>
+                  <path d="M12 21V9"></path>
+                  <path d="M12 14c1.8-.6 3-1.8 3.6-3.4"></path>
+                  <path d="M12 16.5c-1.8-.6-3-1.8-3.6-3.4"></path>
+                </svg>
+                {% elif card.icon == 'heart' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L4.6 14.4 12 21l7.4-6.6 1.4-1.4a5.2 5.2 0 0 0 0-7.4z"></path>
+                </svg>
+                {% elif card.icon == 'star' %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2.5 14.9 8.7 21.7 9.6 16.7 14.3 18 21 12 17.7 6 21 7.3 14.3 2.3 9.6 9.1 8.7 12 2.5"></polygon>
+                </svg>
+                {% else %}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18l2-10 4.5 4.5L12 6l2.5 6.5L19 8l2 10H3z"></path>
+                  <line x1="4" y1="21" x2="20" y2="21"></line>
+                </svg>
+                {% endif %}
+              </div>
+              <span class="love-index">0{{ loop.index }}</span>
+              <h3 class="love-card-title">{{ card.title }}</h3>
+              <p class="love-card-subtitle">{{ card.subtitle }}</p>
+              <p class="love-card-message">{{ card.message }}</p>
+              <span class="love-tap-hint">Tap to keep glowing</span>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: A SPECIAL APOLOGY
+    ================================================================= -->
+    <section id="apology" class="section apology-section">
+      <div class="section-glow glow-deep" aria-hidden="true"></div>
+      <div class="container">
+        <div class="apology-frame reveal">
+          <div class="apology-halo" aria-hidden="true"></div>
+          <span class="chapter-tag">Chapter V · Honestly &amp; Humbly</span>
+          <h2 class="section-title script-accent">One Thing I Want to Tell You...</h2>
+
+          <div class="apology-divider" aria-hidden="true">
+            <span></span><i>♡</i><span></span>
+          </div>
+
+          <p class="apology-text">
+            "I'm not perfect, and I know sometimes I misunderstand things or fail to express myself properly.
+            I'm truly sorry for the moments I made you feel hurt. I don't want ego or misunderstandings to destroy
+            something beautiful. I want us to listen, understand, and respect each other better. Your feelings matter to me."
+          </p>
+
+          <p class="apology-text secondary">
+            "I will never claim to always be right. There may have been times when I misread a moment or let my
+            words fall short of what I truly meant. For every time I left your heart heavy, I am genuinely sorry
+            from the bottom of my heart. Our love and understanding will always matter infinitely more than pride
+            or passing misunderstandings."
+          </p>
+
+          <div class="promises-row">
+            {% for p in site.promises %}
+            <div class="promise-chip">
+              <span class="promise-star" aria-hidden="true">✦</span>
+              <h4>{{ p.title }}</h4>
+              <p>{{ p.detail }}</p>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="forgive-wrap">
+            <button id="forgiveBtn" class="btn-ghost-rose" type="button">
+              <span>Hold My Hand &amp; Start Fresh</span>
+              <span aria-hidden="true">🤍</span>
+            </button>
+            <p id="forgiveReply" class="forgive-reply" aria-live="polite" hidden>
+              Thank you for hearing my heart. Every single day, I choose understanding over ego—and I choose you. ❤️
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 7: FINAL BIRTHDAY SURPRISE (CINEMATIC FINALE)
+    ================================================================= -->
+    <section id="finale" class="section finale-section">
+      <div class="finale-backdrop" aria-hidden="true"></div>
+      <div class="finale-vignette" aria-hidden="true"></div>
+      <canvas id="fireworksCanvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+      <div class="finale-content reveal">
+        <!-- Radiant Mini Glowing Birthday Cake -->
+        <div class="finale-cake-glow" aria-hidden="true">
+          <div class="finale-candles">
+            <span class="mini-candle"><i></i></span>
+            <span class="mini-candle tall"><i></i></span>
+            <span class="mini-candle"><i></i></span>
+          </div>
+          <svg class="finale-cake-svg" viewBox="0 0 220 128" role="img" aria-label="Glowing golden birthday cake">
+            <defs>
+              <linearGradient id="finGold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#B97D6A" />
+                <stop offset="50%" stop-color="#FFE7D6" />
+                <stop offset="100%" stop-color="#C98A73" />
+              </linearGradient>
+              <linearGradient id="finTop" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFD4E5" />
+                <stop offset="100%" stop-color="#FF5C9A" />
+              </linearGradient>
+              <linearGradient id="finBot" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DEC6FF" />
+                <stop offset="100%" stop-color="#8A57C9" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="110" cy="112" rx="92" ry="11" fill="url(#finGold)" />
+            <rect x="38" y="64" width="144" height="46" rx="12" fill="url(#finBot)" />
+            <path d="M38 74 Q52 88 66 75 Q82 92 98 76 Q114 90 130 75 Q146 90 162 75 Q174 86 182 74 L182 67 Q182 62 174 62 L46 62 Q38 62 38 67 Z" fill="#FFF7FA" />
+            <rect x="64" y="26" width="92" height="38" rx="11" fill="url(#finTop)" />
+            <path d="M64 35 Q76 48 88 37 Q100 50 112 37 Q126 48 138 36 Q148 45 156 35 L156 28 Q156 24 148 24 L72 24 Q64 24 64 28 Z" fill="#FFF7FA" />
+            <circle cx="88" cy="96" r="2.6" fill="#FFE7D6" />
+            <circle cx="110" cy="98" r="2.8" fill="#FFE7D6" />
+            <circle cx="132" cy="96" r="2.6" fill="#FFE7D6" />
+          </svg>
+        </div>
+
+        <p class="finale-eyebrow">Forever Celebrated · Always Cherished</p>
+        <h2 class="finale-name">Priyadharshini</h2>
+        <p class="finale-headline">Happy Birthday, Priyadharshini <span aria-hidden="true">❤️</span></p>
+
+        <p class="finale-quote">
+          "Whatever tomorrow brings, I hope life always gives you a thousand reasons to smile."
+        </p>
+
+        <p class="finale-blessing">
+          May you always keep smiling, and may your entire life be filled with warmth, joy, and endless love. <span aria-hidden="true">❤️</span>
+        </p>
+
+        <div class="finale-signature">
+          <span class="sig-line"></span>
+          <p>With all my love, Forever yours <span aria-hidden="true">❤️</span></p>
+          <span class="sig-line"></span>
+        </div>
+
+        <div class="finale-actions">
+          <button id="fireworksBtn" class="btn-glow-primary" type="button">
+            <span class="btn-shimmer" aria-hidden="true"></span>
+            <span class="btn-text">Launch Golden Fireworks</span>
+            <span aria-hidden="true">✨</span>
+          </button>
+          <a href="#intro" class="btn-ghost-rose">
+            Replay the Surprise ↑
+          </a>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p>Crafted with endless love for Priyadharshini · A Little Universe of Birthday Wishes</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
